@@ -34,8 +34,12 @@ int main(void) {
 
     printf("RECEPTOR: Mensaje recibido: \"%s\"\n", datos->mensaje);
 
-    for (int i = 0; datos->mensaje[i] != '\0'; i++) {
-        datos->mensaje[i] = (char)toupper((unsigned char)datos->mensaje[i]);
+    size_t longitud = strlen(datos->mensaje);
+
+    for (size_t i = 0; i < longitud / 2; i++) {
+        char temporal = datos->mensaje[i];
+        datos->mensaje[i] = datos->mensaje[longitud - 1 - i];
+        datos->mensaje[longitud - 1 - i] = temporal;
     }
 
     datos->estado = 2;
