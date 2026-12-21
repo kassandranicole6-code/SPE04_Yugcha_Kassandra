@@ -34,13 +34,28 @@ int main(void) {
 
     printf("RECEPTOR: Mensaje recibido: \"%s\"\n", datos->mensaje);
 
-    size_t longitud = strlen(datos->mensaje);
 
-    for (size_t i = 0; i < longitud / 2; i++) {
-        char temporal = datos->mensaje[i];
-        datos->mensaje[i] = datos->mensaje[longitud - 1 - i];
-        datos->mensaje[longitud - 1 - i] = temporal;
+    char texto[TAM_MSG];
+    int vocales = 0;
+    int i = 0;
+
+    while (datos->mensaje[i] != '\0') {
+
+         char letra = (char)tolower((unsigned char)datos->mensaje[i]);
+
+         if (letra == 'a' || letra == 'e' || letra == 'i' ||
+             letra == 'o' || letra == 'u') {
+             vocales++;
+         }
+
+         texto[i] = (char)toupper((unsigned char)datos->mensaje[i]);
+         i++;
     }
+
+    texto[i] = '\0';
+
+    snprintf(datos->mensaje, TAM_MSG,
+         "Vocales: %d | %.240s", vocales, texto);
 
     datos->estado = 2;
     printf("RECEPTOR: Respuesta enviada: \"%s\"\n", datos->mensaje);
