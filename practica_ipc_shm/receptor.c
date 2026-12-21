@@ -35,27 +35,27 @@ int main(void) {
     printf("RECEPTOR: Mensaje recibido: \"%s\"\n", datos->mensaje);
 
 
-    char texto[TAM_MSG];
-    int vocales = 0;
-    int i = 0;
+    for (int i = 0; datos->mensaje[i] != '\0'; i++) {
 
-    while (datos->mensaje[i] != '\0') {
+    	char letra = datos->mensaje[i];
 
-         char letra = (char)tolower((unsigned char)datos->mensaje[i]);
+    	if (letra >= 'a' && letra <= 'z') {
 
-         if (letra == 'a' || letra == 'e' || letra == 'i' ||
-             letra == 'o' || letra == 'u') {
-             vocales++;
-         }
+           if (letra == 'z') {
+               datos->mensaje[i] = 'a';
+           } else {
+               datos->mensaje[i] = letra + 1;
+        }
 
-         texto[i] = (char)toupper((unsigned char)datos->mensaje[i]);
-         i++;
+    } else if (letra >= 'A' && letra <= 'Z') {
+
+        if (letra == 'Z') {
+            datos->mensaje[i] = 'A';
+        } else {
+            datos->mensaje[i] = letra + 1;
+        }
+      }
     }
-
-    texto[i] = '\0';
-
-    snprintf(datos->mensaje, TAM_MSG,
-         "Vocales: %d | %.240s", vocales, texto);
 
     datos->estado = 2;
     printf("RECEPTOR: Respuesta enviada: \"%s\"\n", datos->mensaje);
